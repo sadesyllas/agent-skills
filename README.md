@@ -158,9 +158,10 @@ pwsh ./install.ps1 -Project C:\path\to\repo
 - To clean up an iteration, ask for **`spec-cleanup`**. It removes `SPEC.md`
   and `MILESTONES.md` by default. It asks separately whether to delete an
   existing AFK decision ledger, squash the iteration, land it on the default
-  branch, and delete the local and remote iteration branches. Each optional
-  action needs your explicit approval. You can give those choices up front or
-  narrow the request, for example, “Use spec-cleanup for the planning files only.”
+  branch, push the result to the named remote branch, and delete the local
+  and remote iteration branches. Each optional action needs your explicit
+  approval. You can give those choices up front or narrow the request, for
+  example, “Use spec-cleanup for the planning files only.”
 
 ## Repository layout
 

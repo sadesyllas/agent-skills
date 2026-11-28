@@ -39,6 +39,9 @@ branches, and remote so the user can answer each independently.
 - **Land.** “Land the iteration on `<default-branch>`?” Use an explicitly
   requested destination if supplied. Say whether the proposed landing updates
   a local branch or publishes to a named remote through the project's workflow.
+- **Push.** Alongside the landing question, ask “Push the result to branch
+  `<remote-branch>` on `<remote>`?” A landing choice alone authorizes only
+  local work.
 - **Delete locally.** “Delete the local iteration branch `<branch>`?”
 - **Delete remotely.** If the remote branch exists, ask “Delete the branch
   `<branch>` on `<remote>`?” Use its actual remote name even if the local
@@ -60,7 +63,10 @@ pending. AFK mode and a generic cleanup request supply no optional approvals.
    iteration's commits on its branch. Landing alone preserves the commits.
    Limit changes to the agreed range and destination. A published history
    rewrite requires explicit authorization for that remote update.
-3. Verify the resulting commit and content before deleting branches. Switch
+3. Push only if the user explicitly approved the push to the named remote
+   branch. This also applies when the landing workflow itself publishes the
+   change. Verify an approved push succeeded before any dependent deletion.
+4. Verify the resulting commit and content before deleting branches. Switch
    off the iteration branch before local deletion. Delete only the approved
    local or remote iteration refs, and protect the default and landing branches.
    If deletion would discard unlanded work, identify what would be lost and
