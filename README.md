@@ -136,8 +136,11 @@ pwsh ./install.ps1 -Project C:\path\to\repo
   the planning artifacts. It checks current progress through a read-only agent,
   asks separately for implementer and reviewer models and thinking efforts, then
   asks for **All** remaining milestones or a specific inclusive range and whether
-  to run in **non-interactive mode**. Explicit **non-interactive**, **silent**, or
-  **afk** instructions select that mode without another question. It uses
+  to run in **non-interactive mode**. If you choose **All** when the plan has
+  M1–M5, an agreed M6 added to the same iteration is picked up automatically
+  in plan order. If you choose **M1–M5**, M6 needs a separate request.
+  Explicit **non-interactive**, **silent**, or **afk** instructions select
+  that mode without another question. It uses
   one sub-agent executing at a time and completes implementation and review of
   each milestone before advancing. Each milestone uses a fresh implementer and
   separate reviewer, reused within that milestone's implementation, review, and

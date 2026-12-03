@@ -64,8 +64,10 @@ explain the limitation and obtain a supported choice before execution.
 
 Once both are answered, show the milestone states, pending review work, and
 suggested starting role. Ask which milestones to cover, offering **All** or
-**A specific range**. All means all remaining work in the existing plan; a
-specific range requires explicit inclusive milestone IDs (a single ID is valid).
+**A specific range**. **All** covers every remaining milestone in this
+iteration, including agreed milestones added to `MILESTONES.md` later.
+A specific range covers the milestones selected by inclusive ID at setup
+(a single ID is valid) until the user changes the selection.
 Also ask whether to run these milestones in **non-interactive mode**, explaining
 that the coordinator will decide questions within agreed scope, keep a Markdown
 decision ledger, and present it for user review after the last selected milestone passes.
@@ -122,8 +124,11 @@ existing criteria stay there, including fixes from a failed review.
 
 Delegate agreed planning updates to a separate `spec-env` assignment under
 [Change an established specification](../spec-env/SKILL.md#change-an-established-specification)
-while milestone workers are paused. A new milestone enters the execution queue
-only when the user includes it in the selection, even if they originally selected All.
+while milestone workers are paused. With **All**, queue each newly agreed
+milestone as soon as it appears in the plan and work it in plan order without
+asking the user to select it. Use the current `MILESTONES.md` when choosing the
+next milestone or declaring the queue complete. With a specific range, add a
+new milestone to the queue only if the user includes it in the selection.
 
 ## Non-interactive decisions and ledger
 
@@ -319,10 +324,11 @@ autonomous execution; do not silently accept decisions, infer acceptance from
 silence, or treat the code review as decision review.
 
 Record the user's feedback and which decisions they reviewed. Discuss any
-requested amendments using the same scope-change rules. When adding a new
-milestone, obtain the amended selection without re-asking unchanged model or
-mode choices. This post-run discussion is interactive. Resume autonomous
-execution within the agreed scope. Track amendment resolution separately from
+requested amendments using the same scope-change rules. Apply the existing
+milestone selection to agreed amendments, including any new milestones covered
+by **All**. Keep the chosen model and mode settings. This post-run discussion
+is interactive. Resume autonomous execution within the agreed scope.
+Track amendment resolution separately from
 decision-review status. Implement and independently review amendments using the
 same iteration rules, then present any new or changed autonomous decisions for user review.
 Keep planning artifacts until this checkpoint and any agreed amendment work

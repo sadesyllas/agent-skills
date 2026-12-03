@@ -72,8 +72,12 @@ It is ready for the reviewer; ask for a review to invoke spec-review.”
 Stop here by default. Do not mark Reviewed or start reviewing automatically.
 If the user already requested review as well, explicitly switch to `spec-review`
 and load it. If the user requested multiple milestones or continued implementation,
-continue within that scope and hand off the completed milestones together; review
-remains pending. If `spec-review` is unavailable, report the missing dependency.
+continue within that scope and hand off the completed milestones together.
+A direct request to implement all iteration milestones includes agreed milestones
+added later. Check the current `MILESTONES.md` before handoff and continue in
+plan order without a new request. For a specific selection, stay within the
+selected milestones. Review remains pending until requested. If `spec-review`
+is unavailable, report the missing dependency.
 
 ## Fix review findings
 
