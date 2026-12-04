@@ -1,13 +1,15 @@
 ---
 name: spec-cleanup
-description: Clean up a spec-driven iteration when the user asks to retire its planning files or finish its Git branch. Ask which optional cleanup actions to take.
+description: Clean up a spec-driven iteration when the user asks to retire its planning files or finish its Git branch. Ask for the user's decision on each applicable cleanup action, including squashing.
 ---
 
 # spec-cleanup — clean up an iteration
 
-Requesting cleanup authorizes removal of the iteration's root `SPEC.md` and
-`MILESTONES.md` by default. Honor any changes the user specifies at invocation.
-For example, “only remove the planning files” skips the optional questions.
+A generic request such as “clean up this iteration” invokes the full cleanup
+workflow and authorizes removal of the iteration's root `SPEC.md` and
+`MILESTONES.md` by default. The user chooses which additional actions to take.
+Honor an explicit limit such as “only remove the planning files” by skipping
+questions about actions outside that scope.
 
 ## Identify the iteration
 
@@ -26,16 +28,19 @@ worktrees. If a target or range is ambiguous, clarify it before the affected
 Git operation. On the default branch or a detached HEAD, there is no current
 task branch to delete.
 
-## Ask for the optional actions
+## Ask for each cleanup decision
 
-Ask the applicable, unanswered questions together. Name the actual paths,
-branches, and remote so the user can answer each independently.
+You must ask every applicable question within the user's stated scope unless
+the user has already answered it. Ask the outstanding questions together,
+naming the actual paths, branches, and remote so the user can decide each
+action independently.
 
 - **Decision ledger.** If this was an AFK (silent or non-interactive) iteration
   and its ledger exists, ask “Delete `DECISIONS.md`?” Use the actual ledger
   path if the user designated another. Establish its origin from the run or
   file history. A matching filename alone is insufficient.
-- **Squash.** “Squash this iteration's commits into one commit?”
+- **Squash.** Always include “Squash this iteration's commits into one commit?”
+  unless the user has already decided or explicitly excluded squashing.
 - **Land.** “Land the iteration on `<default-branch>`?” Use an explicitly
   requested destination if supplied. Say whether the proposed landing updates
   a local branch or publishes to a named remote through the project's workflow.
@@ -48,7 +53,7 @@ branches, and remote so the user can answer each independently.
   branch has a different name.
 
 Wait for an explicit yes, OK, or equally clear instruction for **each** optional
-action before taking it. Credit choices already made in the invocation.
+action before taking it.
 An explicit “yes to all” covers all listed choices.
 A partial answer covers only the choices it identifies. Leave ambiguous answers
 pending. AFK mode and a generic cleanup request supply no optional approvals.
