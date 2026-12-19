@@ -23,8 +23,9 @@ the default and apply the rule before the first commit.
 
 ## Establish the specification
 
-1. Read the request, existing project documents, and relevant code and Git state.
-   Reuse established requirements instead of restarting planning.
+1. Read the request, any existing `README.md` and relevant project documents.
+   Check this baseline against the current code and Git state. Reuse established
+   requirements and ask about discrepancies that make intended behavior unclear.
 2. **Do not invent requirements.** Draft from known information. When input is
    needed, ask the user, including when an omission could hide a requirement.
    Do not treat silence as agreement or fill gaps with plausible requirements.
@@ -37,10 +38,13 @@ the default and apply the rule before the first commit.
    explicit approval still applies; do not repeat questions already answered.
 5. Commit the agreed `SPEC.md` separately. Initialize Git if needed.
 
-`SPEC.md` defines the current requirements and important design decisions. Git
-records implementation and history. Keep both authoritative; derived progress
-notes never override them. Keep rationale beside the relevant current decision,
-and use Git history instead of an appended changelog.
+`README.md` is the lasting source of truth for how the project works at the
+current revision. The implementer updates it as behavior changes.
+
+`SPEC.md` defines the agreed changes, constraints and important design decisions
+for this iteration. Keep rationale beside the relevant decision.
+Use Git for implementation history instead of appending a changelog. Progress
+notes never override these sources.
 
 Reference `code-quality` for shared engineering rules; do not copy its rules into
 the specification. Record project-specific conventions and exceptions explicitly.
@@ -50,9 +54,11 @@ the specification. Record project-specific conventions and exceptions explicitly
 Derive `MILESTONES.md` using
 [assets/MILESTONES.template.md](assets/MILESTONES.template.md). Keep milestones
 small and ordered, with scope, observable acceptance criteria, and required
-verification. Preserve the human-readable Done / Tested / Reviewed table:
+verification. Include affected documentation in the milestone that changes the
+behavior. Preserve the human-readable Done / Tested / Reviewed table:
 
-- **Done:** acceptance criteria implemented; maintained by the implementer.
+- **Done:** acceptance criteria implemented and affected documentation current.
+  The implementer maintains this status.
 - **Tested:** required verification passes; maintained by the implementer.
 - **Reviewed:** changes passed `spec-review`; maintained by the reviewer.
 

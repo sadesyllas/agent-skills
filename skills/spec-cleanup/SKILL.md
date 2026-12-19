@@ -16,7 +16,10 @@ questions about actions outside that scope.
 Read the available planning files, handoff, and Git state. For a normal wrap-up,
 check that all planned milestones passed implementation, testing, and review,
 `REVIEW.md` is absent, and any AFK decisions were reviewed and amendments
-resolved. If work is still open, tell the user what would be retired and ask
+resolved. Before retiring planning files, verify that `README.md` and supporting
+docs describe the implemented result and retain any guidance readers still
+need from those files. Report gaps for implementation and review as open work.
+If work is still open, tell the user what would be retired and ask
 how to proceed. Honor a clear request to abandon or otherwise close that work.
 `REVIEW.md` belongs to the reviewer. If wrap-up already removed planning files,
 skip those paths and continue with the remaining requested cleanup.

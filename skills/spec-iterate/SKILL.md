@@ -30,6 +30,8 @@ dependency skill paths. Have it read those skills and inspect:
 
 - Agreed `SPEC.md` and ordered `MILESTONES.md`, including scope, acceptance
   criteria, required verification, Done / Tested / Reviewed, and Current work.
+- `README.md` and supporting docs for the current project baseline. Report
+  missing or stale documentation relevant to the iteration.
 - Any `REVIEW.md`, mapping findings to milestones and distinguishing unresolved
   findings awaiting fixes from fixes already handed back for verification.
 - Actual files and Git state/history, including the current and default branches,
@@ -285,6 +287,8 @@ Include in each implementation/review dispatch:
   separate explicit follow-up from the parent after the review turn ends.
 - Instruction to maintain Current work and role-owned artifacts/commits as the
   assigned skill requires, preserving findings and progress outside this scope.
+  Implementers keep the README and affected docs current. Reviewers verify
+  them against the implementation.
 - Required return: milestone or ad hoc change, role, outcome (ready for review / findings remain /
   passed / blocked), files and commits, checks and results, remaining finding
   IDs, and the next action. Report new ambiguity or scope changes to the parent.
@@ -345,6 +349,8 @@ Have a sub-agent verify current files, code, and review evidence before cleanup:
 - All planned milestones, including follow-ups, are Done, Tested, and
   successfully Reviewed for their agreed scope. Completing a selected range
   with unfinished work elsewhere does not qualify.
+- `README.md` and supporting docs describe the implemented result. Readers
+  can understand and use it after the planning files are removed.
 - `REVIEW.md` is already absent because review has successfully completed.
   If it remains, return it to `spec-review` for proper resolution; never delete
   it as cleanup or treat its absence alone as proof of a pass.

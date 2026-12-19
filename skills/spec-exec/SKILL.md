@@ -13,14 +13,15 @@ invoked `spec-exec` or `spec-iterate` for this work.
 
 ## Start or resume
 
-1. Read `SPEC.md`, the relevant milestones and Current work in `MILESTONES.md`,
-   any `REVIEW.md`, and the actual working tree and Git state. If necessary
-   planning is missing or incomplete, use `spec-env` to resolve it before the
-   affected implementation; do not invent requirements.
+1. Read any existing `README.md`, relevant supporting docs, `SPEC.md`, the
+   relevant milestones and Current work in `MILESTONES.md`, and any `REVIEW.md`.
+   Check the working tree and Git state. If necessary planning is missing or
+   incomplete, use `spec-env` to resolve it before the affected implementation.
+   Do not invent requirements.
 2. Load `code-quality`. Re-read relevant instructions after losing context or
    when they change; do not recite the rules at each milestone.
 3. Reconcile stale Current work notes with the specification and actual code.
-   Treat `SPEC.md` and Git as authoritative, not the progress snapshot.
+   Use the README for current behavior and `SPEC.md` for the agreed changes.
 4. Briefly state the milestone and next action. If input is needed, ask the
    user; an omitted requirement is not permission to guess. Continue only work
    that does not depend on the answer.
@@ -41,6 +42,12 @@ invoked `spec-exec` or `spec-iterate` for this work.
   established specification” in `spec-env` before affected implementation.
 - Apply `code-quality` to production code and use meaningful tests for the
   required behavior. Existing tests may suffice if they verify the change.
+- Keep `README.md` and supporting docs accurate with each change, including
+  fixes and ad hoc work. Create the README during implementation if missing.
+  Update affected setup, usage, behavior, limitations and architecture alongside
+  the code. Link to detailed docs where appropriate. Leave accurate text alone.
+  Mark Done only when the affected docs describe what works at this revision, even
+  when later milestones will change it again.
 - Commit each meaningful task in a focused, buildable commit. Reference its
   milestone in the message when it has one. Stage only relevant files; never
   include secrets.

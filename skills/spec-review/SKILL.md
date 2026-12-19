@@ -12,13 +12,14 @@ boundaries, and make any requested role switch clear.
 
 ## Start or resume
 
-Read `SPEC.md`, the relevant `MILESTONES.md` sections and Current work, existing
-`REVIEW.md`, and the actual working tree and Git changes. Load `code-quality`.
+Read `README.md`, relevant supporting docs, `SPEC.md`, the relevant sections
+of `MILESTONES.md` including Current work, and any `REVIEW.md`. Check the
+actual working tree and Git changes. Load `code-quality`.
 Establish the requested review scope from the user and handoff; ask if unclear.
 Do not assume a clean working tree or that a previous tick covers later changes.
 
-`SPEC.md` and Git are authoritative. Current work is a replaceable resumption
-aid: reconcile stale notes against the actual files before proceeding. If an
+Use the README for current behavior and `SPEC.md` for the agreed changes.
+Reconcile stale Current work notes against the actual files and Git. If an
 omission or conflict leaves a requirement unclear, ask the user. If a proposed
 fix falls outside the milestone's agreed name, description, or scope, follow
 the [milestone change rules](../spec-env/SKILL.md#change-an-established-specification)
@@ -29,6 +30,10 @@ before handing it off.
 1. Check the requested changes and relevant surrounding code against the spec,
    acceptance criteria, required verification, and `code-quality`. Check reported
    verification evidence and run targeted checks needed to assess correctness.
+   Compare `README.md` and supporting documentation with the implementation,
+   even when the diff contains no documentation changes. Report a missing
+   README, gaps in guidance or inaccurate claims about the reviewed work as
+   findings for `spec-exec` to fix before review can pass.
 2. Mark Reviewed only when the whole milestone passes and required verification
    succeeds. Preserve the definition and tracking row of every milestone that
    has passed review. Review later changes under the milestone that owns them.

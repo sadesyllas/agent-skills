@@ -1,8 +1,9 @@
 # SPEC — <project name>
 
-> Current requirements and important design decisions. Change agreed requirements
-> here before affected implementation; Git records code and history. Progress
-> notes in MILESTONES.md do not override this specification.
+> Agreed changes and design decisions for this iteration. Update requirements
+> here before affected implementation. README.md and supporting documentation
+> describe the project at the current revision. Git records code and history.
+> Progress notes in MILESTONES.md do not override this specification.
 
 <Draft from known information. Do not invent requirements. Ask about missing
 requirements, including possible omissions; do not finalize affected sections

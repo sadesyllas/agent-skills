@@ -20,7 +20,7 @@
 | M2  | <next capability>        |  ⬜  |   ⬜   |    ⬜    |
 | ... | ...                      |  ⬜  |   ⬜   |    ⬜    |
 
-- **Done** — implemented.
+- **Done** — implemented and affected documentation current, including README.md.
 - **Tested** — required verification passes.
 - **Reviewed** — changes passed review with `spec-review`.
 

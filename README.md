@@ -31,8 +31,17 @@ not silently become the reviewer. No additional agents are launched unless asked
 Explicitly invoking `spec-iterate` requests that orchestration: after planning,
 it delegates each implementation and review step for one milestone at a time.
 
-`SPEC.md` and Git are the sources of truth for requirements, implementation, and
-history. `MILESTONES.md` holds the plan, the existing Done/Tested/Reviewed table,
+Each project's `README.md` is the lasting source of truth for how the project
+works at the current revision, with links to supporting documentation.
+`SPEC.md` defines the agreed changes for this iteration. Git records the
+implementation and its history.
+
+Planning starts from the README and checks it against the code. The implementer
+keeps affected documentation current as part of Done. The reviewer checks it
+against the implementation before marking Reviewed. Both cleanup paths check
+that readers can understand and use the result without the planning files.
+
+`MILESTONES.md` holds the plan, the Done/Tested/Reviewed table,
 and one short **Current work** block: Milestone, Next action, Blocker, Verification.
 Each role replaces stale values at meaningful changes and handoffs. New sessions
 check the block against the spec and actual code before resuming. `REVIEW.md`
