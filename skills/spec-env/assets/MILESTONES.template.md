@@ -29,7 +29,9 @@ The implementer maintains Done and Tested; the reviewer maintains Reviewed.
 Reviewed may lag when the user requests continued implementation. A review pass
 freezes that milestone's definition and tracking row. Record later planned
 changes in a new milestone. Current work is a short, replaceable snapshot checked
-against `SPEC.md` and Git when resuming.
+against `SPEC.md` and Git when resuming. Once all milestones pass review,
+set Milestone to `Final verification`. Use `None — complete` only after the
+full iteration checks in `SPEC.md` pass.
 
 ---
 

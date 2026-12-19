@@ -45,9 +45,10 @@ Ask if targets are missing; do not invent numeric commitments.>
 
 ## Verification
 
-<Required test types and important behaviors, including failure cases. State
-what passing means and the commands or checks used. Milestones define their
-specific acceptance criteria and required tests.>
+<Define the full suite to run on the combined implementation at iteration
+completion. Include applicable commands, manual checks, interactions across
+milestones, failure cases and pass criteria. Each milestone defines its own
+acceptance criteria and required tests.>
 
 ## Engineering conventions
 

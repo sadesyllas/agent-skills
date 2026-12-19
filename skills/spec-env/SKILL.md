@@ -34,9 +34,12 @@ the default and apply the rule before the first commit.
    Ask about missing behavior, constraints, or acceptance criteria before
    finalizing affected sections. A section may be omitted or marked not applicable
    only when known scope or the user's answer supports that decision.
-4. Present the draft for agreement, resolving outstanding questions. Existing
+4. Agree on the full verification suite for the combined implementation,
+   including checks across milestones and what constitutes a pass. Record
+   these in the Verification section of `SPEC.md`.
+5. Present the draft for agreement, resolving outstanding questions. Existing
    explicit approval still applies; do not repeat questions already answered.
-5. Commit the agreed `SPEC.md` separately. Initialize Git if needed.
+6. Commit the agreed `SPEC.md` separately. Initialize Git if needed.
 
 `README.md` is the lasting source of truth for how the project works at the
 current revision. The implementer updates it as behavior changes.
@@ -67,7 +70,8 @@ Reviewed may lag when the user requests continued implementation.
 
 Initialize the single **Current work** block above the table:
 
-- **Milestone:** the active or next milestone, or `None — complete`.
+- **Milestone:** the active or next milestone, then `Final verification`.
+  Reserve `None — complete` for a verified iteration.
 - **Next action:** one concrete action, naming the next role when handing off.
 - **Blocker:** the unresolved question or obstacle, or `None`.
 - **Verification:** the latest relevant command/check and result, or `Not run`.

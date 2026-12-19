@@ -36,7 +36,7 @@ dependency skill paths. Have it read those skills and inspect:
   findings awaiting fixes from fixes already handed back for verification.
 - Actual files and Git state/history, including the current and default branches,
   to check stale progress notes, later changes to reviewed work, and evidence of
-  previous implementation/review attempts.
+  previous implementation/review attempts and any final verification pass.
 - Any existing iteration decision ledger, including decisions awaiting user
   review and agreed amendments still requiring work.
 
@@ -313,9 +313,23 @@ has stopped before replacing it. Have it leave Current work accurate when
 possible; recheck actual artifacts through a sub-agent on resumption.
 
 When the selected queue passes, summarize milestones completed, verification,
-remaining work outside the range, and any limitations. Completion of the range
-is not completion of the entire plan. Only use `None — complete` in Current
-work when all planned implementation and review have finished.
+remaining work outside the range, and any limitations. If planned work remains
+outside the range, report only the range as complete.
+
+## Verify the entire iteration
+
+Once every planned milestone has passed review and all findings are resolved,
+delegate [final iteration verification](../spec-review/SKILL.md#final-iteration-verification)
+to a fresh `spec-review` sub-agent using the selected reviewer settings. This
+separate assignment covers the combined result, even if a fixed range finished
+the plan or cleanup was never requested. On resumption, reuse a documented
+final pass only if it still applies.
+
+Have the reviewer return the verified revision, checks, results and any
+blockers. Report an incomplete iteration if verification fails or is blocked.
+Preserve the milestone review results and route defects through the scope-change
+rules. Repeat final verification after agreed amendments pass review.
+Keep the AFK decision checkpoint even when final verification is blocked.
 
 ## Review decisions after the last milestone
 
@@ -349,6 +363,8 @@ Have a sub-agent verify current files, code, and review evidence before cleanup:
 - All planned milestones, including follow-ups, are Done, Tested, and
   successfully Reviewed for their agreed scope. Completing a selected range
   with unfinished work elsewhere does not qualify.
+- Final iteration verification passed and its evidence still applies to
+  the current implementation and specification.
 - `README.md` and supporting docs describe the implemented result. Readers
   can understand and use it after the planning files are removed.
 - `REVIEW.md` is already absent because review has successfully completed.

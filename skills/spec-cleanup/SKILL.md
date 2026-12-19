@@ -19,6 +19,13 @@ check that all planned milestones passed implementation, testing, and review,
 resolved. Before retiring planning files, verify that `README.md` and supporting
 docs describe the implemented result and retain any guidance readers still
 need from those files. Report gaps for implementation and review as open work.
+
+For normal retirement, check Current work and Git for a
+[final iteration verification](../spec-review/SKILL.md#final-iteration-verification)
+pass covering the current implementation and agreed specification. If evidence
+is missing or stale, keep the planning files and identify `spec-review` as
+the next step.
+
 If work is still open, tell the user what would be retired and ask
 how to proceed. Honor a clear request to abandon or otherwise close that work.
 `REVIEW.md` belongs to the reviewer. If wrap-up already removed planning files,

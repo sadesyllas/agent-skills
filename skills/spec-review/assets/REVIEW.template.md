@@ -5,13 +5,15 @@
 > are resolved and the affected milestones or ad hoc changes pass review.
 > Its absence alone does not prove review occurred. Git preserves review history.
 
-**Review scope:** <milestone IDs or the explicitly authorized ad hoc change>
+**Review scope:** <milestone IDs, Final verification or the authorized ad hoc change>
 **Reviewer:** <name / model>
 **Date:** <date>
 
 ## M<n> — <milestone title>
 
-<For an explicitly authorized ad hoc change, use its description as the heading.>
+<For an integration finding, use Final verification as the heading and link
+the agreed amendment milestone when assigned. For an explicitly authorized
+ad hoc change, use its description as the heading.>
 
 ### R1 — <short title; keep this ID on re-review>
 

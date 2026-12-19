@@ -1,6 +1,6 @@
 ---
 name: spec-review
-description: 'Review code in projects using SPEC.md and MILESTONES.md when the user asks for a review, reviews milestones, or requests re-review of fixes. Checks shared code-quality standards and owns REVIEW.md and Reviewed; does not implement fixes.'
+description: 'Review code in projects using SPEC.md and MILESTONES.md when the user requests a review, re-review of fixes or final iteration verification. Checks code-quality standards and owns REVIEW.md and Reviewed. Does not implement fixes.'
 ---
 
 # spec-review — review the work
@@ -81,8 +81,39 @@ The absence of `REVIEW.md` means no findings file is present; it does not prove
 review occurred. The Reviewed table and Git history record completed review
 passes, which do not certify later changes.
 
-After a clean review, update Current work to the next required review or
-implementation action, preserving pending work outside the reviewed scope.
-Use `None — complete` only when all planned implementation and review are finished.
-Briefly report scope, result, and limitations. Do not start the next role unless
-the user has requested it.
+After a clean milestone review, preserve pending work outside the reviewed
+scope. When the entire plan has passed, set Milestone to `Final verification`
+and name `spec-review` as the next action. Otherwise record the next required
+review or implementation step. Report scope, result and limitations. A request
+to review one milestone ends at this handoff.
+
+## Final iteration verification
+
+Perform this separate check when asked to verify the iteration or assigned
+by `spec-iterate`. First confirm every planned milestone, including amendments,
+is Done, Tested and Reviewed and no findings remain open.
+
+1. Check the combined implementation against the entire agreed `SPEC.md`,
+   including interactions between milestones. Verify the README and supporting
+   docs describe the final behavior.
+2. Run the full applicable project verification suite, including all agreed
+   automated and manual checks in `SPEC.md`. Earlier milestone results cannot
+   substitute for this run. Check the working tree for changes that would
+   make the results unrepresentative of the recorded revision.
+3. Record the tested Git revision and overall result in Current work's
+   Verification field. Commit the update with the commands, checks and
+   outcomes in the commit message. Keep the planning file concise.
+
+Failed, skipped or unavailable required checks block completion. Keep
+Milestone at `Final verification` and record the blocker and next action.
+For a defect or documentation gap, record the finding in
+`REVIEW.md` under Final verification and route it through the milestone
+change rules for an agreed amendment. Preserve reviewed milestones. Verify
+the fix through the amendment's review, then repeat final verification.
+
+On a pass, set Milestone to `None — complete`. Keep any pending AFK decision
+review in Next action. Before relying on an earlier final
+pass, compare the verified revision with the current tree and agreed plan.
+Repeat the full check after amendments or changes affecting the result,
+or if the evidence cannot be established. Recording the result alone does
+not invalidate it.

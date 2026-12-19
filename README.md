@@ -18,7 +18,7 @@ spec-env → spec-exec → spec-review → spec-cleanup (when requested)
 |-------|----------------|
 | `spec-env` | Establish agreed requirements and ordered milestones; ask about missing requirements. |
 | `spec-exec` | Implement, test, and fix findings; maintain Done and Tested. |
-| `spec-review` | Review changes and verify fixes; own REVIEW.md and Reviewed. |
+| `spec-review` | Review milestones, verify fixes and run final iteration verification. Own REVIEW.md and Reviewed. |
 | `spec-iterate` | Manually orchestrate sequential implementer and reviewer sub-agents across selected milestones. |
 | `spec-cleanup` | Remove iteration planning files and ask how to handle the AFK decision ledger, commits, and branches. |
 | `code-quality` | Shared coding standards, including mandatory DRY for production logic. |
@@ -47,6 +47,18 @@ Each role replaces stale values at meaningful changes and handoffs. New sessions
 check the block against the spec and actual code before resuming. `REVIEW.md`
 contains findings while review is open; its absence alone does not prove review
 occurred.
+
+Milestone reviewers inspect the implementer's evidence and run targeted checks.
+Once the whole plan passes review, `spec-iterate` assigns a fresh reviewer to
+check the combined implementation against the full specification and README,
+then run the complete verification suite agreed in `SPEC.md`. In a manual
+workflow, ask `spec-review` to verify the iteration after the last milestone.
+Finishing a range with other milestones outstanding leaves this check pending.
+
+The reviewer records the verified revision and result in Current work and
+the detailed checks in the Git commit message. A failed or unavailable check
+keeps the iteration open. Both cleanup paths require a current final pass.
+After an amendment passes review, repeat final verification.
 
 Work within a milestone includes the fixes needed to meet its agreed criteria.
 For a newly discussed change, a milestone that has passed review keeps its scope
