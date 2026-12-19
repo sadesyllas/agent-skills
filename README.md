@@ -6,7 +6,19 @@ work across **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **OpenCod
 **Grok Build**, and **Cursor** — the skill format (`SKILL.md` + YAML frontmatter)
 is shared by all of them; only the install location differs.
 
-## The flow
+Choose a workflow by invoking its skills. Both use Git, keep the README
+current and apply [code-quality](skills/code-quality/SKILL.md). Each family
+has its own planning, implementation, review, orchestration and cleanup rules.
+
+| Workflow | Start with | Plan and progress | Guided run |
+|---|---|---|---|
+| [Markdown](#markdown-workflow) | `spec-env` | `SPEC.md`, `MILESTONES.md` and `REVIEW.md` | `spec-iterate` |
+| [Kata](#kata-workflow) | `kata-env` | `SPEC.md` plus issues, findings and verification in Kata | `kata-iterate` |
+
+See [Install](#install) for both families. The user chooses which to use for
+an iteration. Neither family selects or migrates the other.
+
+## Markdown workflow
 
 ```text
 spec-env → spec-exec → spec-review → spec-cleanup (when requested)
@@ -75,11 +87,106 @@ read relevant instructions and project state when starting or resuming, and
 report actions and results without reciting the rules. Git retains history;
 project documents describe the current state.
 
+## Kata workflow
+
+Install [Kata](https://github.com/kenn-io/kata) and Git on each machine
+where you use this workflow. The CLI examples and evidence procedures target
+Kata 0.27.0. Use a local Kata database on each machine. The skills work
+with the tools available on macOS and Windows, including WSL when it reaches
+the intended checkout and daemon. They require no particular shell or JSON
+parser. Database administration, backups and restoration remain separate.
+
+| Skill | Responsibility |
+|---|---|
+| [kata-env](skills/kata-env/SKILL.md) | Bind the workspace, inspect backlog, agree on requirements, plan or amend milestones and recover the specification. |
+| [kata-exec](skills/kata-exec/SKILL.md) | Implement, document, test, fix findings and submit revision-specific completion claims. |
+| [kata-review](skills/kata-review/SKILL.md) | Independently assess claims, manage findings, close milestones and verify the combined iteration. |
+| [kata-iterate](skills/kata-iterate/SKILL.md) | On explicit invocation, coordinate sequential workers through an agreed selection. |
+| [kata-cleanup](skills/kata-cleanup/SKILL.md) | Archive the specification, retire planning files and finish authorized delivery. |
+
+### Start and resume
+
+1. Ask “Use kata-env to plan OAuth support.” The planner checks your current
+   documentation and code, proposes relevant backlog items and discusses
+   requirements and final checks. It initializes the workspace only if needed,
+   keeps the project binding in `.kata.toml`, removes Kata's generated guidance
+   header and keeps `.kata.local.toml` ignored. No guidance files or hooks
+   are installed.
+2. Agree on `SPEC.md` and the ordered milestone issues. The specification
+   identifies the project and parent iteration by short ID and permanent UID.
+   The parent records the branch and agreed Git revision. Other worktrees
+   can have their own iterations. Keep the local Kata data available to resume.
+3. Explicitly request `kata-exec` or `kata-iterate` for implementation.
+   You can include this request during planning. For example, “Use kata-iterate
+   for M2 through M4 in AFK mode.” On resumption the agent reconciles the
+   issues, current checkout and Git evidence before proceeding.
+
+### Execution and review
+
+For manual execution, ask “Use kata-exec to implement M2.” The implementer
+updates affected documentation as part of Done and records the tested
+revision and checks. Ask “Use kata-review to review M2.” A separate reviewer
+checks the entire milestone and runs targeted verification. Ask `kata-exec`
+to fix any findings, then request re-review. Reviewers verify fixes and close
+findings. Continued implementation may advance after Done and Tested when
+explicitly requested.
+
+Kata requires independent confirmation for normal milestone closure. A
+combined implementation and review request still calls for a separate
+reviewer. An explicit request to review one's own work allows a documented,
+scope-limited exception labeled `self-reviewed`. The worker keeps its
+identity and restores the confirmation requirement after closure.
+
+For orchestrated execution, `kata-iterate` starts with read-only preflight.
+Choose implementer and reviewer models and thinking efforts, **All** or a
+fixed inclusive range, and interactive or AFK mode. The host must support
+independent workers and the selected settings. Each milestone gets a fresh
+pair, one active at a time, through implementation, fixes and review. After
+two failed attempts the reviewer takes over implementation and a fresh
+reviewer checks the result. A further failure stops the run.
+
+Milestones follow numeric component order, such as M2, M2.1, M2.2, M2.10,
+M3. **All** incorporates agreed insertions. A fixed range keeps the original
+membership. Preserve reviewed milestones and plan later changes as amendments.
+Expanding an unreviewed milestone requires your decision even in AFK mode.
+Only explicitly requested ad hoc changes run outside the plan.
+
+Use checklists for small steps and task children for separately tracked work.
+Future ideas become parked backlog issues after your permission in interactive
+mode. AFK agents may record them autonomously in Kata and log the decision in
+`DECISIONS.md`. Backlog items confer no implementation authority. Review the
+AFK ledger after the selected work passes and agree on any amendments.
+
+### Verification and delivery
+
+When the whole plan passes, `kata-iterate` assigns a fresh reviewer to check
+the combined result against the specification and docs and run the complete
+suite. For manual work ask “Use kata-review for final iteration verification.”
+The iteration issue holds the evidence. Repeat after amendments or material
+changes. Completing a partial selection leaves final verification pending.
+
+Ask “Use kata-cleanup to wrap up this iteration.” After final verification and
+decision review, cleanup [archives and verifies the agreed specification](skills/kata-cleanup/references/archive.md)
+in Kata before removing `SPEC.md`. The ledger is retained by default. Choose
+local completion, direct landing or an optional iteration PR. Squash, landing,
+push, PR operations, published rewrites and branch deletions require explicit
+authorization. A draft can be requested earlier. The iteration stays open
+while its PR is unmerged. For requested changes after retirement, `kata-env`
+can restore the archived specification under the original UID. Resume
+`kata-cleanup` to verify delivery and close the iteration.
+
+The [workflow](skills/kata-env/references/workflow.md),
+[metadata](skills/kata-env/references/metadata.md) and
+[ownership](skills/kata-env/references/ownership.md) references describe
+issue structure, progress, claims and handoffs. Git alone cannot recover the
+local ledger. Keep [Kata backups](https://github.com/kenn-io/kata/blob/v0.27.0/docs/operations/backup-restore.md)
+including the archived specifications.
+
 ## Install
 
 Symlink the skills into each tool's user-level skills directory. A `git pull`
 updates skills that are already linked. Rerun the installer to pick up newly
-added skills such as `spec-cleanup`, or to refresh a copy-based installation.
+added skills such as `kata-*`, or to refresh a copy-based installation.
 
 ```powershell
 # Windows / PowerShell
@@ -97,8 +204,8 @@ pwsh ./install.ps1 -Copy      # copy instead, if symlinks are unavailable
 > slash commands (e.g. `/spec-env`) and for automatic invocation when the
 > description matches the task. Grok and Cursor both discover skills in the
 > documented native paths plus compatibility locations.
-> `spec-iterate` is manual-only; its instructions require explicit invocation,
-> and its Codex metadata disables implicit invocation.
+> Both `spec-iterate` and `kata-iterate` require explicit invocation.
+> Their Codex metadata disables implicit invocation.
 
 > **Windows symlinks** require Developer Mode (Settings → System → For
 > developers) or an elevated shell. If linking fails, re-run with `-Copy`.
@@ -139,7 +246,7 @@ pwsh ./install.ps1 -Project C:\path\to\repo
 ./install.sh --project /path/to/repo
 ```
 
-## Use
+## Using the Markdown skills
 
 - Starting a project: invoke **`spec-env`** (e.g. ask the agent to "set
   up the spec and milestones"). Agree on `SPEC.md`, then derive `MILESTONES.md`.
@@ -208,6 +315,22 @@ skills/
       openai.yaml             # disables implicit invocation in Codex
   spec-cleanup/               # planning file and branch cleanup
     SKILL.md
+  kata-env/                   # Kata planning and shared Kata conventions
+    SKILL.md
+    assets/                   # SPEC and milestone templates
+    references/               # workflow, metadata and ownership
+  kata-exec/                  # implementation and testing
+    SKILL.md
+    assets/CLAIM.template.md
+  kata-review/                # findings, confirmation and final verification
+    SKILL.md
+    assets/                   # finding and self-review templates
+  kata-iterate/               # sequential orchestration
+    SKILL.md
+    agents/openai.yaml        # explicit invocation only
+  kata-cleanup/               # verified retirement and delivery
+    SKILL.md
+    references/archive.md
   code-quality/               # shared implementation and review standards
     SKILL.md
 install.ps1                   # symlink/copy into supported tools (Windows)
