@@ -5,7 +5,7 @@
 - Specification revision — <full Git commit>
 - Scope — <acceptance criteria met and relevant changes>
 - Findings addressed — <references and fix commits, if any>
-- Documentation — <updates or why already accurate>
+- Documentation and text — <docs, examples, help and messages checked, updates or why already accurate>
 - Limitations — <remaining limitations, if any>
 
 | Required check | Result and supporting evidence |

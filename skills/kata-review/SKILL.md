@@ -1,6 +1,6 @@
 ---
 name: kata-review
-description: 'Independently review Kata milestones or ad hoc work, verify fixes, resolve findings and run final iteration verification. Use self-review only by explicit user instruction. Does not implement fixes.'
+description: 'Independently review Kata milestones or ad hoc work, verify fixes, resolve findings and run final iteration verification. May correct editorial issues during independent review. Use self-review only by explicit user instruction.'
 ---
 
 # Review a Kata assignment
@@ -10,8 +10,9 @@ Read the [workflow](../kata-env/references/workflow.md),
 [evidence schema](../kata-env/references/metadata.md) and
 [code-quality](../code-quality/SKILL.md). Resolve the iteration, working tree,
 assignment and evidence before acting. Claim the work or verify the delegated
-assignment. Keep the requested scope. Do not edit product files or mark
-implementation or testing complete.
+assignment. Keep the requested scope. Leave implementation, fixes and
+Done/Tested evidence to `kata-exec`. The only permitted product edits are
+[editorial corrections](#editorial-corrections).
 
 ## Establish independence
 
@@ -32,8 +33,10 @@ See [explicit self-review](#explicit-self-review) for the narrow exception.
    required test evidence. Return incomplete submissions for repair.
 2. Assess the **whole assigned milestone**, including relevant surrounding
    code and interactions. Independently run targeted checks as needed.
-   Check docs even when unchanged. Keep past reviews intact. Missing checks
-   or ambiguous requirements are blockers. Record what remains without
+   Apply the [documentation and text checks](../code-quality/SKILL.md#check-documentation-and-user-facing-text)
+   even when docs are unchanged. Collect all related substantive issues in
+   one pass. Keep past reviews intact. Missing checks or ambiguous
+   requirements are blockers. Record what remains without
    declaring failure of an implementation attempt on that basis alone.
 3. For actionable problems create or update [finding issues](assets/FINDING.template.md)
    under the assigned issue. Use `finding` and one of `blocker`, `major` or
@@ -41,14 +44,15 @@ See [explicit self-review](#explicit-self-review) for the narrow exception.
    repeated fix failed and what would demonstrate resolution. Never change
    `flow.fix_commit`. Route additional scope or previously reviewed work
    through the shared amendment rules.
-4. Verify each submitted fix in the code and tests. Close only verified
-   findings with substantive evidence. If actionable problems remain, use
+4. Verify each submitted fix against the affected files and checks. Close
+   only verified findings with evidence. If actionable problems remain, use
    `kata --teammate <worker> comment <ref> --refute <claim-handle> --body-file <path>`
    with concrete evidence and finding refs. Leave the milestone open and hand
    it to [kata-exec](../kata-exec/SKILL.md). Reuse a recorded verdict on
    retry. Require a new claim after fixes.
 5. On a pass verify all children and outstanding objections are resolved.
-   Confirm the current claim with `--confirm` in place of `--refute`.
+   Handle any [editorial corrections](#editorial-corrections) before confirming
+   the current claim with `--confirm` in place of `--refute`.
    Use at least 40 characters of evidence for either verdict, including the
    revision and checks. Check the confirmation actually counted and recheck
    the claim, scope and working tree before closing. If the current claim
@@ -62,6 +66,22 @@ kata --teammate <worker> close <ref> --done --confirmed <claim-handle> --commit 
 Report outcome, revisions, checks, finding IDs, limitations and next action.
 Review of one milestone ends here. When the last planned milestone passes,
 identify final verification as pending. Do not start implementation.
+
+## Editorial corrections
+
+After independently verifying an otherwise passing milestone or authorized
+ad hoc claim, you may correct in-scope editorial issues under the shared text
+rules. Make a separate commit and verify the corrected tree. Preserve the
+implementer's claim and all `flow.*` values. Record both revisions, the edits
+and checks in the verdict and report. Confirm only the current implementer
+claim. Cite both commits at close with
+`--commit <submitted-sha> --commit <editorial-sha>`.
+Check the [revision evidence](../kata-env/references/metadata.md#editorial-corrections)
+before closing or resuming an interrupted review.
+
+Editorial corrections and advisory suggestions alone never require a finding,
+refutation, new claim or re-review. In explicit self-review or final verification,
+report them as optional suggestions without editing. Preserve reviewed work.
 
 ## Explicit self-review
 
@@ -117,7 +137,8 @@ checks, results, limitations, reviewer and verdict. Leave delivery and
 iteration closure to [kata-cleanup](../kata-cleanup/SKILL.md).
 
 Missing, failed, skipped or unavailable required checks block completion.
-Record blockers and next action. For an integration defect create a `finding`
-on the iteration, obtain an agreed amendment and link it to the finding.
+Record blockers and next action. For an integration defect or substantive
+documentation gap create a `finding` on the iteration, obtain an agreed
+amendment and link it to the finding.
 Verify resolution through amendment review. Preserve past passes and repeat
 final verification after amendments, material changes or uncertain evidence.

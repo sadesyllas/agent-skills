@@ -18,6 +18,24 @@ has its own planning, implementation, review, orchestration and cleanup rules.
 See [Install](#install) for both families. The user chooses which to use for
 an iteration. Neither family selects or migrates the other.
 
+## Documentation and text review
+
+Both workflows use the same [text review rules](skills/code-quality/SKILL.md#check-documentation-and-user-facing-text).
+Before handoff, the implementer checks the affected docs, examples, help and
+user-facing messages against the implementation. The reviewer checks them
+together and reports related problems in one pass.
+
+| Kind | Example | Outcome |
+|---|---|---|
+| Editorial | A misspelled word in explanatory prose | The reviewer may correct it in a separate commit and pass the review after checking the result. |
+| Advisory | A preference for shorter sentences | The reviewer may suggest it without blocking review. |
+| Substantive | A misspelled command flag, wrong default or missing required instruction | The implementer fixes the finding and the reviewer verifies it. |
+
+Only substantive text problems count toward escalation. Editorial changes
+must preserve meaning and behavior. Reviewers report the changes, commit and
+checks. In Kata, the reviewer confirms the implementer's original claim and
+cites both revisions at closure. Final verification leaves reviewed work intact.
+
 ## Markdown workflow
 
 ```text

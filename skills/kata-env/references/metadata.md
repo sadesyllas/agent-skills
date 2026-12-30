@@ -57,8 +57,8 @@ target and verify resolution of the underlying findings.
 Compare the claimed base, implementation and specification revisions with
 the working tree and relevant later changes. Check for intervening commits
 outside the milestone. Unrelated commits alone do not invalidate a pass.
-Before further relevant edits to unreviewed work, the implementer clears the
-claim and invalidated testing and implementation evidence. Rerun affected
+Before further implementation edits to unreviewed work, the implementer clears
+the claim and invalidated testing and implementation evidence. Rerun affected
 checks. An amended plan requires reassessment. Keep historical passes intact.
 If evidence is inconsistent, investigate before advancing.
 
@@ -67,6 +67,7 @@ If evidence is inconsistent, investigate before advancing.
 | Incomplete implementation or checks | Implement or verify |
 | Implemented and tested, missing submission | Implementer repairs handoff |
 | Current claim awaiting a verdict | Independent review |
+| Reviewer editorial commit awaiting verification or closure | Resume review against the original claim |
 | Open finding without a current fix, or fix rejected | Implementer fixes it |
 | All fixes submitted with fresh checks and claim | Whole-milestone re-review |
 | Review passed, delivery still pending | Follow the applicable delivery conditions |
@@ -75,3 +76,18 @@ Rejection overrides an old `flow.fix_commit`. The implementer clears or
 replaces that field on the next attempt. Report progress on demand as a
 Done / Tested / Reviewed table with next actions. Distinguish self-review.
 Keep live progress in Kata and derive reports from the evidence.
+
+## Editorial corrections
+
+For a [reviewer's editorial correction](../../kata-review/SKILL.md#editorial-corrections),
+Done and Tested still refer to the submitted revision. Verify the original
+claim, the exact Git diff through the editorial commit and any later changes.
+The only additional change relevant to the assignment may be the isolated,
+meaning-preserving correction. Require evidence of affected checks on the
+corrected tree, both revisions in the verdict and close, and confirmation
+of the implementer's claim. No workflow key changes hands.
+
+On interruption inspect Git and the existing verdict before retrying. Complete
+missing checks or evidence before closing. If verification fails or the diff
+is uncertain, keep review open. Further implementation changes require fresh
+checks and a new implementer claim.

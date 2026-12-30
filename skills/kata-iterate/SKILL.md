@@ -72,6 +72,9 @@ Send each worker:
   state current, and stop at the handoff. Preserve unrelated work.
 - Mode and decision ledger path. Return questions to the parent. Record
   supplied AFK decisions before dependent actions.
+- Have implementers check affected docs and text before handoff. Reviewers
+  verify them together and report any [editorial corrections](../kata-review/SKILL.md#editorial-corrections)
+  with both revisions and checks. Include these in the user summary.
 - Required return of outcome, revisions, files, checks and results, remaining
   findings, blockers, backlog additions and next action.
 
@@ -86,11 +89,13 @@ and before declaring completion.
 
 ## Escalation
 
-Count distinct implementation attempts followed by actionable review
-findings per milestone, including the initial implementation. Repeated
-inspections, handoff repairs, missing checks, interruptions and open questions
-do not count. Keep the counter in the orchestration handoff. A replacement
-worker does not reset it.
+Count each distinct implementation attempt per milestone, including the
+initial implementation, once when review finds issues requiring implementation
+fixes. Substantive documentation defects count. Editorial corrections and
+advisory suggestions never trigger a fix cycle or count toward takeover.
+Repeated inspections, handoff repairs, missing checks, interruptions and
+open questions do not count. Keep the counter in the orchestration handoff.
+A replacement worker does not reset it.
 
 1. After failure one, return fixes to the implementer and re-review to
    the independent reviewer.

@@ -1,7 +1,8 @@
 # REVIEW — open findings
 
-> Reviewer-owned. The implementer reads findings and fixes code; `spec-review`
-> verifies closure, maintains Reviewed, and removes this file after all findings
+> Reviewer-owned. Include only issues requiring fixes by the implementer.
+> Omit editorial corrections and advisory suggestions. `spec-review` verifies
+> closure, maintains Reviewed, and removes this file after all findings
 > are resolved and the affected milestones or ad hoc changes pass review.
 > Its absence alone does not prove review occurred. Git preserves review history.
 

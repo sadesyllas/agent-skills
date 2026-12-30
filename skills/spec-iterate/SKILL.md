@@ -193,6 +193,7 @@ For a milestone that has yet to pass review, route using verified state:
 |-------|-----------|
 | Implementation or required verification incomplete | Implementer using `spec-exec`, for this milestone only. |
 | Done and Tested, awaiting review | Separate reviewer using `spec-review`, for this whole milestone. |
+| Reviewer editorial commit awaiting verification | Resume `spec-review` on the corrected tree. |
 | Open findings awaiting fixes | Implementer using `spec-exec`, fixing this milestone's findings. |
 | Fixes implemented and tested; re-review due | Separate reviewer using `spec-review`, verifying fixes and the whole milestone. |
 | Current implementation, verification, and review all pass | Advance to the next selected milestone. |
@@ -219,14 +220,13 @@ with a new pair. Carry project state forward through the artifacts and checkout.
 ## 4. Escalate after two unsuccessful attempts
 
 Track consecutive failed **implementation attempts per milestone** in the
-parent's orchestration context. The initial implementation counts: its first
-review with actionable findings establishes failure 1. The implementer
-then fixes the findings; if the reviewer still finds actionable issues,
-that establishes failure 2. Count only distinct implementation/fix attempts
-followed by review, not repeated inspections of the same unchanged code. A
-missing check, interruption, or unresolved requirement is a blocker, not a
-failed implementation attempt. Reusing or replacing a worker does not reset
-the milestone's counter.
+parent's orchestration context. Count each distinct attempt, including the
+initial implementation, once when review finds issues requiring implementation
+fixes. Substantive documentation defects count. Editorial corrections and
+advisory suggestions never trigger a fix cycle or count toward takeover.
+Repeated inspections do not count. Missing checks, interruptions and unresolved
+requirements block progress without counting as failures. Reusing or replacing
+a worker does not reset the milestone's counter.
 
 After failure 1, assign the first fix step to the implementer, then re-review
 to the separate reviewer; both may be reused. After **failure 2**:
@@ -287,8 +287,9 @@ Include in each implementation/review dispatch:
   separate explicit follow-up from the parent after the review turn ends.
 - Instruction to maintain Current work and role-owned artifacts/commits as the
   assigned skill requires, preserving findings and progress outside this scope.
-  Implementers keep the README and affected docs current. Reviewers verify
-  them against the implementation.
+  Implementers check affected docs and text before handoff. Reviewers verify
+  them together and report any [editorial corrections](../spec-review/SKILL.md#editorial-corrections),
+  commits and checks as part of review. Include these in the user summary.
 - Required return: milestone or ad hoc change, role, outcome (ready for review / findings remain /
   passed / blocked), files and commits, checks and results, remaining finding
   IDs, and the next action. Report new ambiguity or scope changes to the parent.

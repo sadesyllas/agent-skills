@@ -45,9 +45,10 @@ invoked `spec-exec` or `spec-iterate` for this work.
 - Keep `README.md` and supporting docs accurate with each change, including
   fixes and ad hoc work. Create the README during implementation if missing.
   Update affected setup, usage, behavior, limitations and architecture alongside
-  the code. Link to detailed docs where appropriate. Leave accurate text alone.
-  Mark Done only when the affected docs describe what works at this revision, even
-  when later milestones will change it again.
+  the code. Link to detailed docs where appropriate. Before handoff,
+  [check affected docs, examples, help and messages](../code-quality/SKILL.md#check-documentation-and-user-facing-text)
+  against the implementation. Mark Done only when they describe what works
+  at this revision, even when later milestones will change it again.
 - Commit each meaningful task in a focused, buildable commit. Reference its
   milestone in the message when it has one. Stage only relevant files; never
   include secrets.
@@ -72,8 +73,9 @@ milestone, update Done and Tested to reflect the revised criteria and verificati
 ## Hand off to review
 
 After implementing and testing a milestone, set Next action to
-“Reviewer: review M<n> with spec-review” and summarize what changed, verification,
-and any remaining limitations. Say clearly: “M<n> is implemented and tested.
+“Reviewer: review M<n> with spec-review” and summarize what changed, the
+documentation and text checked, verification and any remaining limitations.
+Say clearly: “M<n> is implemented and tested.
 It is ready for the reviewer; ask for a review to invoke spec-review.”
 
 Stop here by default. Do not mark Reviewed or start reviewing automatically.
@@ -90,10 +92,11 @@ is unavailable, report the missing dependency.
 
 Read `REVIEW.md`. Fix findings against the agreed criteria of a milestone that
 has yet to pass review or the scope of an explicitly authorized ad hoc change.
-Rerun relevant verification. Route new scope or a finding about work that
-already passed milestone review through the milestone change rules. If a
-finding conflicts with the spec or lacks needed information, ask before
-guessing a resolution. Reference the finding and its milestone, if any, in the commit.
+Recheck related text and rerun relevant verification. Route new scope or a
+finding about work that already passed review through the milestone change
+rules. If a finding conflicts with the spec or lacks needed information, ask
+before guessing a resolution. Reference the finding and its milestone, if
+any, in the commit.
 Update Current work and hand back to `spec-review` for verification.
 
 The implementer must not edit `REVIEW.md`, resolve findings, change Reviewed,

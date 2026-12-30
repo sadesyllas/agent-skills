@@ -1,6 +1,6 @@
 ---
 name: spec-review
-description: 'Review code in projects using SPEC.md and MILESTONES.md when the user requests a review, re-review of fixes or final iteration verification. Checks code-quality standards and owns REVIEW.md and Reviewed. Does not implement fixes.'
+description: 'Review projects using SPEC.md and MILESTONES.md when the user requests review, re-review or final iteration verification. Own REVIEW.md and Reviewed. May correct editorial issues during review. Leave substantive fixes to spec-exec.'
 ---
 
 # spec-review — review the work
@@ -30,10 +30,10 @@ before handing it off.
 1. Check the requested changes and relevant surrounding code against the spec,
    acceptance criteria, required verification, and `code-quality`. Check reported
    verification evidence and run targeted checks needed to assess correctness.
-   Compare `README.md` and supporting documentation with the implementation,
-   even when the diff contains no documentation changes. Report a missing
-   README, gaps in guidance or inaccurate claims about the reviewed work as
-   findings for `spec-exec` to fix before review can pass.
+   Apply the [documentation and text checks](../code-quality/SKILL.md#check-documentation-and-user-facing-text)
+   even when the diff contains no documentation changes. Collect all related
+   substantive issues in this pass, including a missing README, gaps in
+   required guidance or inaccurate claims. Hand them to `spec-exec` together.
 2. Mark Reviewed only when the whole milestone passes and required verification
    succeeds. Preserve the definition and tracking row of every milestone that
    has passed review. Review later changes under the milestone that owns them.
@@ -49,8 +49,22 @@ before handing it off.
 4. For repeated findings, replace stale evidence and guidance. Explain briefly
    why the attempted fix was insufficient and what would demonstrate resolution;
    do not append a history of review conversations.
-5. Commit review-owned changes in a focused commit. Do not change product code,
-   mark implementation Done/Tested, or implement findings under this role.
+5. Commit review records separately. The only permitted product edits are
+   [editorial corrections](#editorial-corrections). Do not implement findings
+   or mark implementation Done/Tested under this role.
+
+### Editorial corrections
+
+When an unreviewed milestone or authorized ad hoc change otherwise passes,
+you may correct editorial issues within that scope under the shared text
+rules. This is part of review. Keep the correction separate from review
+records and unrelated changes. Verify the corrected tree before marking
+Reviewed. Cite the editorial commit and checks in the review commit message
+and report them to the user. If verification is incomplete, record the
+blocker in Current work and leave review open.
+
+Editorial corrections and advisory suggestions need no `REVIEW.md` entry,
+fix handoff or extra review round. Leave previously reviewed work intact.
 
 ## Maintain Current work and hand off
 
@@ -106,10 +120,11 @@ is Done, Tested and Reviewed and no findings remain open.
 
 Failed, skipped or unavailable required checks block completion. Keep
 Milestone at `Final verification` and record the blocker and next action.
-For a defect or documentation gap, record the finding in
-`REVIEW.md` under Final verification and route it through the milestone
-change rules for an agreed amendment. Preserve reviewed milestones. Verify
-the fix through the amendment's review, then repeat final verification.
+Report editorial or advisory items as optional suggestions without editing
+reviewed work. For a defect or substantive documentation gap, record the
+finding in `REVIEW.md` under Final verification and route it through the
+milestone change rules for an agreed amendment. Preserve reviewed milestones.
+Verify the fix through the amendment's review, then repeat final verification.
 
 On a pass, set Milestone to `None — complete`. Keep any pending AFK decision
 review in Next action. Before relying on an earlier final

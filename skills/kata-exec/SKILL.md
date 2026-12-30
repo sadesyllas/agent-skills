@@ -36,8 +36,10 @@ its supplied decisions before acting.
    for out-of-scope discoveries.
 2. Keep `README.md` and supporting docs accurate for this revision, including
    setup, usage, behavior, limitations and architecture. Create the README
-   if missing. Leave accurate text alone. Include documentation with the
-   relevant implementation, including fixes and ad hoc work.
+   if missing. Include documentation with the relevant implementation,
+   including fixes and ad hoc work. Before claiming completion,
+   [check affected docs, examples, help and messages](../code-quality/SKILL.md#check-documentation-and-user-facing-text)
+   against the implementation.
 3. Make focused, buildable commits. Reference the milestone and any finding
    IDs. Stage only relevant files and exclude secrets. Keep ad hoc commits
    separate. Verify and close completed task children with evidence.
@@ -55,8 +57,9 @@ its supplied decisions before acting.
 ## Fix findings
 
 Read the reviewer's findings directly. Check that fixes belong to the assigned
-unreviewed work. Claim assigned findings, update code and tests, set each
-`flow.fix_commit` to the submitted fix and rerun required verification.
+unreviewed work. Claim assigned findings, fix the affected code, tests or
+documentation and recheck related text. Set each `flow.fix_commit` to the
+submitted fix and rerun required verification.
 Reference finding IDs in the new completion claim. Hand the whole milestone
 back for re-review. Never change finding definitions, resolve findings,
 confirm your own claims or approve the milestone while implementing.
